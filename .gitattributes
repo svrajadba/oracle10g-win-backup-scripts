@@ -1,0 +1,5 @@
+# Batch files and parfiles need Windows (CRLF) line endings
+*.cmd    text eol=crlf
+*.bat    text eol=crlf
+*.par    text eol=crlf
+*.sample text eol=crlf
