@@ -1,0 +1,4 @@
+# Password file and per-run temp files must never be committed
+.secrets
+tmp/
+*.log
