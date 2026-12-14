@@ -1,0 +1,35 @@
+# ===========================================================================
+#  backup.par - settings for the Oracle backup scripts
+#  Format: KEY=VALUE, one per line, no spaces around "=", no quotes.
+#  Lines starting with # are comments. Use one parfile per server, or pass
+#  a different one with -par <file>. -root on the command line overrides
+#  BACKUP_ROOT. Avoid spaces and brackets in folder paths.
+# ===========================================================================
+
+# Where backups are written. Sub-folders rman\<SID>\<run> and expdp\<SID>\<run>
+BACKUP_ROOT=E:\orabackup
+
+# Detailed logs, one file per run, in LOG_DIR\<SID>\
+LOG_DIR=E:\orabackup_logs
+
+# Backup catalog CSV files, one per SID per month
+CATALOG_DIR=E:\orabackup_catalog
+
+# Number of RMAN disk channels
+RMAN_CHANNELS=2
+
+# Retention in days (used by purge.cmd)
+RMAN_RETENTION_DAYS=7
+EXPDP_RETENTION_DAYS=7
+LOG_RETENTION_DAYS=30
+CATALOG_RETENTION_DAYS=60
+
+# Data Pump options
+EXPDP_FILESIZE=4G
+# Y = consistent export (flashback_time = start of export)
+EXPDP_CONSISTENT=Y
+# Y = treat expdp exit code 5 (completed with errors) as a failure
+EXPDP_WARN_AS_ERROR=N
+
+# Hidden file holding SYSTEM_PWD=... (default: script folder\.secrets)
+# SECRETS_FILE=D:\oracle_backup\scripts\.secrets
